@@ -1,41 +1,49 @@
-* {
-  margin: 0%;
-  padding: 0%;
-}
-body {
-  background-color: #1a1a1a;
-  font-family: "Inter", sans-serif;
-  color: white;
- 
- 
-
-
-  --bg-color:#303030;
+:root {
+  --bg-color: #303030;
   --primary-color: #ff3030;
   --secondary-color: #ddd;
 }
 
-html{
-   scroll-behavior: smooth;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
-    scroll-behavior:auto;
+    scroll-behavior: auto;
   }
 }
-/* Navigation und fusszeile */
 
-nav, footer {
-  
-  height: 4rem;
+body {
+  background-color: #1a1a1a;
+  font-family: "Inter", sans-serif;
+  color: white;
+}
+
+/* Navigation und Fusszeile */
+nav,
+footer {
   width: 100%;
+  display: flex;
   justify-content: center;
   align-items: center;
-  display: flex;
-  gap: 1rem;
   background-color: var(--bg-color);
 }
-nav a ,.footer-items{
+
+nav {
+  min-height: 4rem;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+}
+
+nav a,
+.footer-items {
   color: white;
   text-decoration: none;
   font-size: 0.8rem;
@@ -43,24 +51,23 @@ nav a ,.footer-items{
   text-transform: uppercase;
   letter-spacing: 0.1rem;
   text-align: center;
+  transition: color 0.5s;
 }
 
-nav a:hover, .footer-items:hover{
+nav a:hover,
+.footer-items:hover {
   color: var(--primary-color);
-  transition: 0.5s;
 }
 
-/* Navigation und fusszeile  ende*/
-
-/* hero bereich */
-
+/* Hero Bereich */
 .hero {
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
   text-align: center;
-  height: calc(100vh - 4rem);
+  min-height: calc(100vh - 4rem);
+  padding: 2rem 1rem;
   background-image:
     linear-gradient(0deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
     url("bilder/hero.jpg");
@@ -74,6 +81,7 @@ nav a:hover, .footer-items:hover{
   font-family: "Lobster", sans-serif;
   line-height: 3rem;
 }
+
 .hero-subtext {
   font-size: 1.2rem;
   margin-top: 1rem;
@@ -84,51 +92,38 @@ nav a:hover, .footer-items:hover{
   margin-top: 4rem;
 }
 
-/* hero bereich ende*/
-
-
 .button {
   background-color: var(--primary-color);
   color: white;
   padding: 1rem 2rem;
-  border-radius: 5px;
   text-decoration: none;
   font-size: 1.5rem;
   border-radius: 50px;
   border: 2px solid var(--primary-color);
   width: max-content;
   display: inline-block;
+  transition: background-color 1.2s, color 1.2s;
 }
+
 .button:hover {
-  background: none;
-  transition: 1.2s;
+  background-color: transparent;
 }
-
-
-
 
 .container {
+  width: 100%;
   max-width: 85%;
   margin: 0 auto;
 }
 
-/* Über uns bereich */
-
+/* Über uns Bereich */
 .uber-uns {
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
+  display: grid;
+  gap: 2rem;
   padding: 4rem 2rem;
   margin-bottom: 4rem;
 }
 
-.uber-uns {
-  display: grid;
-  gap: 2rem;
-  
-}
-
-.subtext{
+.subtext {
   font-size: 1rem;
   line-height: 1.5rem;
   margin-bottom: 2rem;
@@ -139,35 +134,28 @@ nav a:hover, .footer-items:hover{
   width: 100%;
   display: flex;
   gap: 1rem;
-  
 }
-
 
 .about-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-
+  display: block;
 }
 
-.about-image-large{
-
-    min-width: 50%;
+.about-image-large {
+  min-width: 50%;
 }
-
 
 .about-img-klein {
   display: flex;
-    gap: 1rem;
-    flex-direction: column;
-    width: 100%;
+  gap: 1rem;
+  flex-direction: column;
+  width: 100%;
 }
-/* Über uns bereich ende */
-
-
 
 /* Überschrift */
-.header{
+.header {
   margin-bottom: 1rem;
   text-transform: uppercase;
   letter-spacing: 0.1rem;
@@ -175,141 +163,115 @@ nav a:hover, .footer-items:hover{
   width: max-content;
 }
 
-
-
-/* Öffnungszeiten bereich */
-.info-wrapper{
-
+/* Öffnungszeiten Bereich */
+.info-wrapper {
   padding: 3rem 0;
-   margin: 3rem 0;
-  background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)),
+  margin: 3rem 0;
+  background-image:
+    linear-gradient(0deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)),
     url("bilder/info.jpg");
-    background-size: cover;
-    background-repeat: no-repeat;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
-
-
-.hours  {
+.hours {
   display: flex;
   flex-direction: column;
-  justify-content:center;
+  justify-content: center;
   align-items: center;
   width: 100%;
-  margin-top: 2rem; 
-
+  margin-top: 2rem;
 }
 
-.info .header{
-
-    margin: 0 auto;
+.info .header {
+  margin: 0 auto;
 }
 
-.std{
-display: flex;
- color: var(--secondary-color);
-  justify-content:space-between;
+.std {
+  display: flex;
+  color: var(--secondary-color);
+  justify-content: space-between;
   width: 15rem;
 }
-/* Öffnungszeiten bereich ende*/
 
-
-/* Kontakt bereich */
-
-.contact-content{
-display: flex;
-flex-direction: column;
-
-      padding: 5rem 0;
-     margin: 3rem 0;
-     gap: 2rem;
-
- color: var(--secondary-color);
- 
-
-}
-.contact .header{
-margin: 0;
-
-}
-
-.contact-detail{
-
-    margin-top: 0.5rem;
-}
-
-.contact-actions{
-margin-top: 2rem;
-display: flex;
-flex-direction: column;
-gap: 0.6;
-}
-
-.invertierd{
-background-color:transparent;
-color: var(--primary-color);
-width: max-content;
-
-}
-
-.invertierd:hover{
-
-    background-color: #ff3030;
-    color: white;
-}
-
-
-
-.contact .button{
-
-    margin-bottom: 10px;
-}
-
-/* Kontakt bereich ende */
-
-
-/* fusszeile bereich */
-footer {
-  
-
+/* Kontakt Bereich */
+.contact-content {
   display: flex;
   flex-direction: column;
- justify-content: center;
- align-items: center;
- gap: 1rem;
-margin-top: 2rem;
-padding: 2rem 1rem;
-font-size: 0.8rem;
-text-align: center;
-background-color: var(--bg-color);
-  
+  padding: 5rem 0;
+  margin: 3rem 0;
+  gap: 2rem;
+  color: var(--secondary-color);
 }
 
-.footer-links{
-display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 1rem;
+.contact-img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
-/* fusszeile bereich ende*/
 
+.contact .header {
+  margin: 0;
+}
 
+.contact-detail {
+  margin-top: 0.5rem;
+}
+
+.contact-actions {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.invertierd {
+  background-color: transparent;
+  color: var(--primary-color);
+  width: max-content;
+}
+
+.invertierd:hover {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.contact .button {
+  margin-bottom: 10px;
+}
+
+/* Fusszeile Bereich */
+footer {
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding: 2rem 1rem;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+}
 
 @media only screen and (min-width: 600px) {
-  nav, .footer-links {
+  nav,
+  .footer-links {
     gap: 2rem;
     font-size: 1.2rem;
   }
-  footer{
 
+  footer {
     margin-top: 4rem;
     padding: 4rem 0;
     gap: 3rem;
-    
   }
 
-  .footer-links{
-
+  .footer-links {
     flex-direction: row;
   }
 
@@ -322,44 +284,36 @@ display: flex;
     font-size: 1.5rem;
   }
 
-  .button, .invertierd {
+  .button,
+  .invertierd {
     padding: 1.2rem 2.5rem;
   }
-  .uber-uns-text {
-    font-size: 1.2rem;
-    line-height: 1.8rem;
+
+  .contact-content {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
   }
-.contact-content{
-flex-direction: row;
-align-items: center;
-justify-content: space-between;
 
-}
-
-.contact-img{
-
-
+  .contact-img {
     width: 60%;
-}
-
+  }
 }
 
 @media only screen and (min-width: 1000px) {
-
-.uber-uns{
-    grid-template-columns: 1fr 1fr ;
+  .uber-uns {
+    grid-template-columns: 1fr 1fr;
     margin-top: 4rem;
     align-items: center;
-}
+  }
 
-
-  nav, .footer-links{
+  nav,
+  .footer-links {
     gap: 5rem;
     font-size: 1.5rem;
   }
 
-  footer{
-
+  footer {
     margin-top: 6rem;
   }
 
@@ -372,60 +326,46 @@ justify-content: space-between;
     font-size: 2rem;
   }
 
-  .button .invertierd{
+  .button.invertierd {
     padding: 2rem 3rem;
   }
-  .uber-uns-title {
+
+  .std {
     font-size: 2rem;
+    width: 22rem;
+    margin-bottom: 0.5rem;
   }
 
-.std{
+  .info-wrapper {
+    margin: 7rem 0;
+    padding: 8rem 0;
+  }
 
-    font-size: 2rem;
-     width: 22rem;
-     margin-bottom: 0.5rem;
-}
-
-.info-wrapper{
-margin: 7em 0;
-padding: 8rem 0;
-}
-
-.hours{
+  .hours {
     margin-top: 2rem;
+  }
 
-}
+  .contact .header {
+    margin-bottom: 2rem;
+  }
 
-.contact .header{
+  .contact-detail {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+  }
 
-    
-margin-bottom: 2rem;
-}
-
-.contact .detail{
-
-margin-top: 1rem;
-font-size: 1.2rem;
-
-}
-.contact-actions{
-
+  .contact-actions {
     flex-direction: row;
     gap: 2rem;
+  }
 
-}
-
-.contact-img{
-
+  .contact-img {
     width: 50%;
-}
-
-
+  }
 }
 
 @media only screen and (min-width: 1400px) {
-
-
-    .container {
-        max-width: 1200px;
+  .container {
+    max-width: 1200px;
+  }
 }
